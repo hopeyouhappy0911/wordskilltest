@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語單詞測驗 63 & 68課</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background-color: #f7f2f9;
+        }
+        .container {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #0002;
+        }
+        h1 {
+            text-align: center;
+            color:#5a2d78;
+            margin-top:0;
+        }
+        .page-tabs, .unit-tabs {
+            display:flex;
+            gap:10px;
+            margin-bottom:20px;
+        }
+        button {
+            flex:1;
+            padding:10px;
+            font-size:16px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+        .page-tab, .unit-tab {
+            background:#e2d4ec;
+        }
+        .page-tab.active, .unit-tab.active {
+            background:#7b4397;
+            color:white;
+        }
+        .question-box {
+            background:#f3e8f8;
+            padding:22px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+        .meaning-en {
+            font-size:17px;
+            line-height:1.6;
+        }
+        .meaning-cn {
+            font-size:17px;
+            line-height:1.6;
+            color:#66258c;
+            margin-top:8px;
+        }
+        input {
+            width:100%;
+            padding:12px 14px;
+            font-size:17px;
+            border:2px solid #c9b3d8;
+            border-radius:8px;
+            margin-bottom:12px;
+        }
+        .btn-group {
+            display:flex;
+            gap:10px;
+        }
+        .check-btn {
+            background:#7b4397;
+            color:white;
+        }
+        .next-btn {
+            background:#4285f4;
+            color:white;
+        }
+        .reset-btn {
+            background:#e63946;
+            color:white;
+        }
+        .feedback {
+            font-size:17px;
+            font-weight:bold;
+            margin:10px 0;
+            min-height:24px;
+        }
+        .score {
+            text-align:right;
+            font-size:16px;
+            color:#444;
+        }
+        .review-page {
+            display:none;
+        }
+        .quiz-page {
+            display:block;
+        }
+        .word-item {
+            padding:12px 0;
+            border-bottom:1px solid #eee;
+        }
+        .word-en {
+            font-weight:bold;
+            font-size:17px;
+        }
+        .word-def-en {
+            font-size:15px;
+            color:#444;
+            margin-top:4px;
+        }
+        .word-def-cn {
+            font-size:15px;
+            color:#66258c;
+            margin-top:4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>單詞學習</h1>
+    <div class="page-tabs">
+        <button class="page-tab active" data-page="quiz">測驗</button>
+        <button class="page-tab" data-page="review">複習</button>
+    </div>
+    <div class="unit-tabs">
+        <button class="unit-tab active" data-unit="63">第63課</button>
+        <button class="unit-tab" data-unit="68">第68課</button>
+    </div>
+
+    <!-- 測驗頁 -->
+    <div class="quiz-page">
+        <div class="score">得分：<span id="score">0</span></div>
+        <div class="question-box">
+            <div class="meaning-en" id="meaningEn"></div>
+            <div class="meaning-cn" id="meaningCn"></div>
+        </div>
+        <input type="text" id="answerInput" placeholder="單詞首字母：">
+        <div class="feedback" id="feedback"></div>
+        <div class="btn-group">
+            <button class="check-btn" id="checkBtn">檢查答案</button>
+            <button class="next-btn" id="nextBtn">下一題</button>
+            <button class="reset-btn" id="resetBtn">重置</button>
+        </div>
+    </div>
+
+    <!-- 複習頁 -->
+    <div class="review-page" id="reviewBox">
+    </div>
+</div>
+
+<script>
+// ========== 第63課 單詞 ==========
+const unit63 = [
+    {word:"publisher", def:"a company or a person that prepares and prints books for selling. A publishing company publishes books.", cn:"出版商；出版社"},
+    {word:"reference book", def:"a book you use to find a piece of information", cn:"參考書"},
+    {word:"pleasure", def:"a feeling of enjoyment", cn:"愉快；樂趣"},
+    {word:"poetry", def:"poems in general. A poem is a piece of writing arranged in separate lines that expresses thoughts and feelings. A person who writes poetry is a poet.", cn:"詩歌（統稱）"},
+    {word:"alphabetical", def:"listed in the same way as the alphabet: A, B, C, etc.", cn:"按字母順序的"},
+    {word:"category", def:"a group of things or people that are similar to each other", cn:"類別；種類"},
+    {word:"crime story", def:"a story about a crime", cn:"犯罪小說"},
+    {word:"historical", def:"connected with real people or events in the past", cn:"歷史的；有關歷史的"},
+    {word:"mystery", def:"a story in which the events are only explained at the end", cn:"懸疑故事；謎團"},
+    {word:"science fiction", def:"books about events that take place in the future SYN sci-fi inf", cn:"科幻小說"},
+    {word:"non-fiction", def:"books about real facts, people, events, etc. OPP fiction", cn:"非虛構作品；紀實類書籍"},
+    {word:"biography", def:"the story of sb's life written by someone else. An autobiography is the story of sb's life written by that person.", cn:"傳記（他人撰寫）"},
+    {word:"survey", def:"asking questions to find out what people think about sth", cn:"調查；問卷調查"},
+    {word:"title", def:"the name of sth, e.g. a book or film", cn:"標題；書名；片名"},
+    {word:"cover", def:"the outside part of a book, magazine, etc.", cn:"封面"},
+    {word:"attract sb's attention", def:"If sth attracts your attention, it interests you so that you want to look at it.", cn:"吸引某人的注意"},
+    {word:"recommendation", def:"saying that sth is good or useful recommend v", cn:"推薦；建議"},
+    {word:"original", def:"new and different", cn:"原創的；新穎的"},
+    {word:"plot", def:"what happens in a book, play or film", cn:"情節"},
+    {word:"chapter", def:"one of the parts of a book: The book has 20 chapters.", cn:"章；節"},
+    {word:"summary", def:"a short way of telling sth by giving only the most important facts summarize v", cn:"摘要；概要"},
+    {word:"narrative", def:"describing events or telling a story narrative n", cn:"敘事；敘述"},
+    {word:"theme", def:"the subject of a piece of writing, a talk, a film, etc.", cn:"主題"}
+];
+
+// ========== 第68課 單詞 ==========
+const unit68 = [
+    {word:"festival", def:"a series of public events, e.g. concerts and shows", cn:"節日；慶典"},
+    {word:"occasion", def:"a time when sth happens", cn:"場合；時機"},
+    {word:"folk inf", def:"people in general", cn:"人們；大眾"},
+    {word:"parade", def:"a celebration of a special event, usually with bands in the streets", cn:"巡遊；遊行"},
+    {word:"bury", def:"put sth in a hole in the ground and cover it, especially a dead body", cn:"埋葬"},
+    {word:"approach", def:"come nearer to sb/sth in distance or time: We approached the church.", cn:"靠近；接近"},
+    {word:"site", def:"a place where sth happens or happened", cn:"地點；場所"},
+    {word:"light sth up", def:"make sth bright with light", cn:"點亮；照亮"},
+    {word:"folk adj", def:"traditional in a community; of a traditional style: folk music/art", cn:"民間的；傳統的"},
+    {word:"ceremony", def:"a formal public or religious event", cn:"典禮；儀式"},
+    {word:"beauty", def:"the quality of being beautiful", cn:"美；美麗"},
+    {word:"contest", def:"a game or competition that people try to win", cn:"比賽；競賽"},
+    {word:"entertainment", def:"things that people enjoy watching and listening to, e.g. TV, film, music, etc. entertain v", cn:"娛樂；娛樂節目"},
+    {word:"celebration", def:"a time when you enjoy yourself because you have a special reason to be happy celebrate v", cn:"慶祝活動；慶祝"},
+    {word:"mean a lot (to sb)", def:"be very important (to sb)", cn:"（對某人）意義重大"},
+    {word:"neighbourhood", def:"an area of a town and the people who live there", cn:"社區；街坊"},
+    {word:"community", def:"all the people who live in an area or town", cn:"社區；社群"},
+    {word:"have fun", def:"enjoy yourself", cn:"玩得開心"},
+    {word:"dancer", def:"sb who dances", cn:"舞者；舞蹈員"},
+    {word:"dress up", def:"put on special clothes either for fun or for a formal event", cn:"盛裝打扮；化裝"},
+    {word:"costume", def:"special clothes people wear for a parade, a play, a party, etc.", cn:"戲服；特色服裝"}
+];
+
+let currentUnit = unit63;
+let questionList = [];
+let currentIndex = 0;
+let score = 0;
+
+const meaningEnEl = document.getElementById('meaningEn');
+const meaningCnEl = document.getElementById('meaningCn');
+const inputEl = document.getElementById('answerInput');
+const feedbackEl = document.getElementById('feedback');
+const scoreEl = document.getElementById('score');
+const checkBtn = document.getElementById('checkBtn');
+const nextBtn = document.getElementById('nextBtn');
+const resetBtn = document.getElementById('resetBtn');
+const unitBtns = document.querySelectorAll('.unit-tab');
+const pageBtns = document.querySelectorAll('.page-tab');
+const quizPageEl = document.querySelector('.quiz-page');
+const reviewPageEl = document.querySelector('.review-page');
+const reviewBoxEl = document.getElementById('reviewBox');
+
+// 打亂順序
+function shuffle(arr){
+    const copy = [...arr];
+    for(let i=copy.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
+}
+
+function initQuiz(unit){
+    questionList = shuffle(unit);
+    currentIndex = 0;
+    score = 0;
+    scoreEl.textContent = score;
+    feedbackEl.textContent = "";
+    renderQuestion();
+}
+
+function renderQuestion(){
+    if(currentIndex >= questionList.length){
+        meaningEnEl.textContent = "🎉全部題目完成！";
+        meaningCnEl.textContent = "";
+        inputEl.placeholder = "單詞首字母：";
+        inputEl.value = "";
+        return;
+    }
+    const item = questionList[currentIndex];
+    meaningEnEl.textContent = item.def;
+    meaningCnEl.textContent = item.cn;
+    const firstLetter = item.word[0];
+    inputEl.placeholder = `單詞首字母：${firstLetter}`;
+    inputEl.value = "";
+    feedbackEl.textContent = "";
+}
+
+// 渲染複習頁
+function renderReview(unit){
+    reviewBoxEl.innerHTML = "";
+    unit.forEach(item=>{
+        const div = document.createElement("div");
+        div.className = "word-item";
+        div.innerHTML = `
+            <div class="word-en">${item.word}</div>
+            <div class="word-def-en">英文釋義：${item.def}</div>
+            <div class="word-def-cn">中文釋義：${item.cn}</div>
+        `;
+        reviewBoxEl.appendChild(div);
+    })
+}
+
+// 檢查答案
+checkBtn.onclick = ()=>{
+    if(currentIndex >= questionList.length) return;
+    const userAns = inputEl.value.trim().toLowerCase();
+    const correct = questionList[currentIndex].word.toLowerCase();
+    if(userAns === correct){
+        feedbackEl.textContent = "✅答對！";
+        score++;
+        scoreEl.textContent = score;
+    }else{
+        feedbackEl.textContent = `❌錯誤，正確答案：${correct}`;
+    }
+}
+
+// 下一題
+nextBtn.onclick = ()=>{
+    currentIndex++;
+    renderQuestion();
+}
+
+// 重置
+resetBtn.onclick = ()=>{
+    initQuiz(currentUnit);
+}
+
+// 切換單元 63 / 68
+unitBtns.forEach(btn=>{
+    btn.onclick = ()=>{
+        unitBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if(btn.dataset.unit === "63"){
+            currentUnit = unit63;
+        }else{
+            currentUnit = unit68;
+        }
+        initQuiz(currentUnit);
+        renderReview(currentUnit);
+    }
+})
+
+// 切換頁面：測驗 / 複習
+pageBtns.forEach(btn=>{
+    btn.onclick = ()=>{
+        pageBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if(btn.dataset.page === "quiz"){
+            quizPageEl.style.display = "block";
+            reviewPageEl.style.display = "none";
+        }else{
+            quizPageEl.style.display = "none";
+            reviewPageEl.style.display = "block";
+            renderReview(currentUnit);
+        }
+    }
+})
+
+// 按 Enter 直接檢查
+inputEl.addEventListener('keydown',e=>{
+    if(e.key === 'Enter') checkBtn.click();
+})
+
+initQuiz(currentUnit);
+</script>
+</body>
+</html>
